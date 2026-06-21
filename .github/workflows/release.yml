@@ -96,7 +96,7 @@ jobs:
     if: ${{ needs.preflight.outputs.should_publish_npm == 'true' && needs.preflight.outputs.has_npm_token == 'true' }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
         with:
           version: 10
@@ -116,7 +116,7 @@ jobs:
     runs-on: macos-latest
     if: ${{ needs.preflight.outputs.should_package_macos == 'true' && needs.preflight.outputs.has_macos_release_secrets == 'true' }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Import Developer ID certificate
         env:
